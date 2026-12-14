@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weekly Study Plan — Sinchana</title>
+<meta name="description" content="A structured one-week study plan with exact times for every activity." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fdfaf3;
+    --paper-2: #f7f1e3;
+    --ink: #1f2a37;
+    --ink-soft: #5b6675;
+    --line: #e4dccb;
+    --rule: #d8cfbc;
+    --coral: #e2603f;
+    --coral-soft: #fbe9e2;
+    --teal: #1f7a6b;
+    --teal-soft: #e2f1ed;
+    --gold: #c8971b;
+    --gold-soft: #faf0d2;
+    --shadow: 0 18px 40px -28px rgba(31, 42, 55, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+
+  body {
+    font-family: "Karla", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--paper-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-2) 1px, transparent 1px);
+    background-size: 28px 28px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 1000px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    padding: 56px 0 34px;
+    border-bottom: 3px double var(--rule);
+    margin-bottom: 34px;
+  }
+  .stamp {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    border: 1.5px solid var(--coral);
+    border-radius: 4px;
+    padding: 5px 10px;
+    transform: rotate(-2deg);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  h1 em { color: var(--coral); font-style: italic; }
+  .sub {
+    margin-top: 14px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    font-size: 1.02rem;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 22px;
+  }
+  .pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--ink-soft);
+  }
+  .pill b { color: var(--ink); }
+
+  /* ---------- House rules card ---------- */
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 26px 0 46px;
+  }
+  .rule {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .rule:nth-child(2n) { border-left-color: var(--coral); }
+  .rule:nth-child(3n) { border-left-color: var(--gold); }
+  .rule h3 {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .rule p { font-size: 0.92rem; }
+
+  /* ---------- Sticky day tabs ---------- */
+  .tabs {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; gap: 6px; overflow-x: auto;
+    padding: 12px 0;
+    background: rgba(253, 250, 243, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: thin;
+  }
+  .tabs a {
+    flex: none;
+    text-decoration: none;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all .18s ease;
+  }
+  .tabs a:hover { color: var(--ink); border-color: var(--rule); background: #fff; }
+  .tabs a.today { color: #fff; background: var(--coral); }
+
+  /* ---------- Day sections ---------- */
+  .day {
+    margin: 46px 0 60px;
+    scroll-margin-top: 130px;
+  }
+  .day-head {
+    display: flex; align-items: baseline; gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .day-num {
+    font-family: "Fraunces", serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ink);
+    border-radius: 999px;
+    padding: 2px 11px;
+    letter-spacing: 1px;
+  }
+  .day-head h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .day-head h2 span { color: var(--coral); }
+  .day-sub {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+
+  /* ---------- Timetable ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  thead th {
+    text-align: left;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--ink-soft);
+    background: var(--paper-2);
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--rule);
+  }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.93rem;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #fdfbf6; }
+  tbody tr:hover { background: var(--gold-soft); }
+  td.time {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink);
+    width: 132px;
+  }
+  td.act { font-weight: 600; }
+  td.act.study {
+    border-left: 3px solid var(--coral);
+    padding-left: 11px;
+  }
+  td.act.break { border-left: 3px solid var(--teal); padding-left: 11px; }
+  td.act.meal { border-left: 3px solid var(--gold); padding-left: 11px; }
+  td.note { color: var(--ink-soft); font-size: 0.85rem; }
+  .sleep-row td { background: var(--ink) !important; color: #fff; }
+  .sleep-row td.time { color: #fff; }
+  .sleep-row td.note { color: #c9d2dc; }
+
+  /* ---------- Checklist & tips ---------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 30px 0;
+  }
+  @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+  .box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .box h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+  .box ul { list-style: none; }
+  .box ul li {
+    position: relative;
+    padding: 7px 0 7px 30px;
+    font-size: 0.92rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .box ul li:last-child { border-bottom: none; }
+  .box ul li::before {
+    content: "";
+    position: absolute; left: 0; top: 10px;
+    width: 15px; height: 15px;
+    border: 1.6px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+  .box ol { padding-left: 20px; }
+  .box ol li { padding: 6px 0; font-size: 0.93rem; }
+  .box ol li::marker { color: var(--coral); font-weight: 700; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    border-top: 3px double var(--rule);
+    margin-top: 50px;
+    padding-top: 22px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .footer strong { color: var(--coral); }
+
+  /* ---------- Print ---------- */
+  @media print {
+    body { background: #fff; }
+    .tabs { position: static; }
+    .day { page-break-inside: avoid; }
+    .box, table, .rule { box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="stamp">Study Planner · 7 Days</div>
+    <h1>One week,<br /><em>fully planned.</em></h1>
+    <p class="sub">
+      A structured study plan with an exact time for every activity — study blocks,
+      breaks, meals, exercise, revision and sleep. Follow it, tick it off, repeat.
+    </p>
+    <div class="meta-row">
+      <span class="pill">🎯 <b>8–9 h</b> study / weekday</span>
+      <span class="pill">😴 <b>7.5–8 h</b> sleep</span>
+      <span class="pill">⚠️ <b>50 / 10</b> Pomodoro</span>
+      <span class="pill">📵 <b>No phone</b> in blocks</span>
+    </div>
+  </header>
+
+  <!-- Rules -->
+  <section class="rules">
+    <div class="rule">
+      <h3>Block rhythm</h3>
+      <p>50 min focus → 10 min break. After 2 blocks, take 20–30 min.</p>
+    </div>
+    <div class="rule">
+      <h3>Sleep anchor</h3>
+      <p>Lights out at 10:30 PM. Wake at 6:00 AM (7:00 AM Sunday).</p>
+    </div>
+    <div class="rule">
+      <h3>Active recall</h3>
+      <p>Close the notes and write 3 key takeaways after every block.</p>
+    </div>
+  </section>
+
+  <!-- Sticky tabs -->
+  <nav class="tabs">
+    <a href="#glance">Week</a>
+    <a href="#mon">Mon</a>
+    <a href="#tue">Tue</a>
+    <a href="#wed">Wed</a>
+    <a href="#thu">Thu</a>
+    <a href="#fri">Fri</a>
+    <a href="#sat">Sat</a>
+    <a href="#sun">Sun</a>
+    <a href="#checklist">Checklist</a>
+  </nav>
+
+  <!-- Week at a glance -->
+  <section class="day" id="glance">
+    <div class="day-head"><span class="day-num">00</span><h2>Week at a <span>glance</span></h2></div>
+    <p class="day-sub">Seven days, five subjects, one clear focus per day.</p>
+    <table>
+      <thead>
+        <tr><th>Day</th><th>Main focus</th><th>Secondary focus</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="time">Monday</td><td class="act">Mathematics</td><td class="note">Programming</td></tr>
+        <tr><td class="time">Tuesday</td><td class="act">Physics</td><td class="note">English &amp; Communication</td></tr>
+        <tr><td class="time">Wednesday</td><td class="act">Chemistry / Biology</td><td class="note">Mathematics</td></tr>
+        <tr><td class="time">Thursday</td><td class="act">Programming &amp; Project</td><td class="note">Physics</td></tr>
+        <tr><td class="time">Friday</td><td class="act">Full revision + practice test</td><td class="note">Weak-topic repair</td></tr>
+        <tr><td class="time">Saturday</td><td class="act">Mock test + analysis</td><td class="note">Project work</td></tr>
+        <tr><td class="time">Sunday</td><td class="act">Light review + weekly planning</td><td class="note">Rest &amp; recharge</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- MONDAY -->
+  <section class="day" id="mon">
+    <div class="day-head"><span class="day-num">01</span><h2>Monday <span>— Mathematics + Programming</span></h2></div>
+    <p class="day-sub">New topics in the morning, practice and projects after lunch.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">6:00 – 6:15</td><td class="act">Wake up, hydrate, freshen up</td><td class="note">No phone for first 30 min</td></tr>
+        <tr><td class="time">6:15 – 6:45</td><td class="act">Exercise / yoga</td><td class="note">Light cardio + stretching</td></tr>
+        <tr><td class="time">6:45 – 7:15</td><td class="act meal">Shower + breakfast</td><td class="note">Protein-rich breakfast</td></tr>
+        <tr><td class="time">7:15 – 7:30</td><td class="act">Plan the day</td><td class="note">Review today's goals</td></tr>
+        <tr><td class="time">7:30 – 8:20</td><td class="act study">Study Block 1 — Mathematics</td><td class="note">New topic + solved examples</td></tr>
+        <tr><td class="time">8:20 – 8:30</td><td class="act break">Break</td><td class="note">Water, walk around</td></tr>
+        <tr><td class="time">8:30 – 9:20</td><td class="act study">Study Block 2 — Mathematics</td><td class="note">Practice problems (15–20)</td></tr>
+        <tr><td class="time">9:20 – 9:45</td><td class="act break">Long break</td><td class="note">Snack + stretch</td></tr>
+        <tr><td class="time">9:45 – 10:35</td><td class="act study">Study Block 3 — Programming</td><td class="note">Concepts + coding exercises</td></tr>
+        <tr><td class="time">10:35 – 10:45</td><td class="act break">Break</td><td class="note">Eyes off screen</td></tr>
+        <tr><td class="time">10:45 – 11:35</td><td class="act study">Study Block 4 — Programming</td><td class="note">Build a small feature/script</td></tr>
+        <tr><td class="time">11:35 – 12:15</td><td class="act meal">Lunch</td><td class="note">Screen-free meal</td></tr>
+        <tr><td class="time">12:15 – 12:45</td><td class="act">Walk / power nap</td><td class="note">20-min nap max</td></tr>
+        <tr><td class="time">12:45 – 13:35</td><td class="act study">Study Block 5 — Math revision</td><td class="note">Flashcards + formula sheet</td></tr>
+        <tr><td class="time">13:35 – 13:45</td><td class="act break">Break</td><td class="note">Hydrate</td></tr>
+        <tr><td class="time">13:45 – 14:35</td><td class="act study">Study Block 6 — Problem solving</td><td class="note">Timed problem set</td></tr>
+        <tr><td class="time">14:35 – 15:05</td><td class="act break">Break / snack</td><td class="note">Move around</td></tr>
+        <tr><td class="time">15:05 – 15:55</td><td class="act study">Study Block 7 — Notes &amp; summary</td><td class="note">Summarise day's learning</td></tr>
+        <tr><td class="time">15:55 – 17:00</td><td class="act">Free time / hobby</td><td class="note">Recharge</td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Exercise / outdoor walk</td><td class="note">Fresh air</td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 19:00</td><td class="act break">Short break</td><td class="note"></td></tr>
+        <tr><td class="time">19:00 – 19:50</td><td class="act study">Study Block 8 — Weak topics</td><td class="note">Revisit today's doubts</td></tr>
+        <tr><td class="time">19:50 – 20:00</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">20:00 – 20:50</td><td class="act study">Study Block 9 — Practice quiz</td><td class="note">Self-test, no notes</td></tr>
+        <tr><td class="time">20:50 – 21:15</td><td class="act">Review + plan tomorrow</td><td class="note">Tick off checklist</td></tr>
+        <tr><td class="time">21:15 – 22:00</td><td class="act">Reading / light revision</td><td class="note">Fiction or notes</td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note">No screens, dim lights</td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note">8 hours</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TUESDAY -->
+  <section class="day" id="tue">
+    <div class="day-head"><span class="day-num">02</span><h2>Tuesday <span>— Physics + English</span></h2></div>
+    <p class="day-sub">Concepts and numerics in the morning, language and speaking later.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">6:00 – 6:15</td><td class="act">Wake up, hydrate, freshen up</td><td class="note"></td></tr>
+        <tr><td class="time">6:15 – 6:45</td><td class="act">Exercise / yoga</td><td class="note"></td></tr>
+        <tr><td class="time">6:45 – 7:15</td><td class="act meal">Shower + breakfast</td><td class="note"></td></tr>
+        <tr><td class="time">7:15 – 7:30</td><td class="act">Plan the day</td><td class="note"></td></tr>
+        <tr><td class="time">7:30 – 8:20</td><td class="act study">Study Block 1 — Physics</td><td class="note">Concepts + derivations</td></tr>
+        <tr><td class="time">8:20 – 8:30</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">8:30 – 9:20</td><td class="act study">Study Block 2 — Physics</td><td class="note">Numerical problems</td></tr>
+        <tr><td class="time">9:20 – 9:45</td><td class="act break">Long break</td><td class="note">Snack</td></tr>
+        <tr><td class="time">9:45 – 10:35</td><td class="act study">Study Block 3 — English</td><td class="note">Reading comprehension</td></tr>
+        <tr><td class="time">10:35 – 10:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">10:45 – 11:35</td><td class="act study">Study Block 4 — English</td><td class="note">Writing / vocabulary</td></tr>
+        <tr><td class="time">11:35 – 12:15</td><td class="act meal">Lunch</td><td class="note"></td></tr>
+        <tr><td class="time">12:15 – 12:45</td><td class="act">Walk / rest</td><td class="note"></td></tr>
+        <tr><td class="time">12:45 – 13:35</td><td class="act study">Study Block 5 — Physics revision</td><td class="note">Flashcards + formula sheet</td></tr>
+        <tr><td class="time">13:35 – 13:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">13:45 – 14:35</td><td class="act study">Study Block 6 — Mixed practice</td><td class="note">10 physics + 5 English questions</td></tr>
+        <tr><td class="time">14:35 – 15:05</td><td class="act break">Break / snack</td><td class="note"></td></tr>
+        <tr><td class="time">15:05 – 15:55</td><td class="act study">Study Block 7 — Notes &amp; summary</td><td class="note"></td></tr>
+        <tr><td class="time">15:55 – 17:00</td><td class="act">Free time / hobby</td><td class="note"></td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Exercise / outdoor walk</td><td class="note"></td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 19:00</td><td class="act break">Short break</td><td class="note"></td></tr>
+        <tr><td class="time">19:00 – 19:50</td><td class="act study">Study Block 8 — Speaking practice</td><td class="note">Read aloud 15 min, record &amp; review</td></tr>
+        <tr><td class="time">19:50 – 20:00</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">20:00 – 20:50</td><td class="act study">Study Block 9 — Weak topics</td><td class="note"></td></tr>
+        <tr><td class="time">20:50 – 21:15</td><td class="act">Review + plan tomorrow</td><td class="note"></td></tr>
+        <tr><td class="time">21:15 – 22:00</td><td class="act">Reading</td><td class="note"></td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note"></td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- WEDNESDAY -->
+  <section class="day" id="wed">
+    <div class="day-head"><span class="day-num">03</span><h2>Wednesday <span>— Chemistry / Biology + Mathematics</span></h2></div>
+    <p class="day-sub">Concept maps and diagrams, then active recall in the afternoon.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">6:00 – 6:15</td><td class="act">Wake up, hydrate, freshen up</td><td class="note"></td></tr>
+        <tr><td class="time">6:15 – 6:45</td><td class="act">Exercise / yoga</td><td class="note"></td></tr>
+        <tr><td class="time">6:45 – 7:15</td><td class="act meal">Shower + breakfast</td><td class="note"></td></tr>
+        <tr><td class="time">7:15 – 7:30</td><td class="act">Plan the day</td><td class="note"></td></tr>
+        <tr><td class="time">7:30 – 8:20</td><td class="act study">Study Block 1 — Chemistry/Biology</td><td class="note">New chapter, concept map</td></tr>
+        <tr><td class="time">8:20 – 8:30</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">8:30 – 9:20</td><td class="act study">Study Block 2 — Chemistry/Biology</td><td class="note">Diagrams + reactions</td></tr>
+        <tr><td class="time">9:20 – 9:45</td><td class="act break">Long break</td><td class="note"></td></tr>
+        <tr><td class="time">9:45 – 10:35</td><td class="act study">Study Block 3 — Mathematics</td><td class="note">New topic</td></tr>
+        <tr><td class="time">10:35 – 10:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">10:45 – 11:35</td><td class="act study">Study Block 4 — Mathematics</td><td class="note">Practice set</td></tr>
+        <tr><td class="time">11:35 – 12:15</td><td class="act meal">Lunch</td><td class="note"></td></tr>
+        <tr><td class="time">12:15 – 12:45</td><td class="act">Walk / power nap</td><td class="note"></td></tr>
+        <tr><td class="time">12:45 – 13:35</td><td class="act study">Study Block 5 — Active recall</td><td class="note">Cover notes, write from memory</td></tr>
+        <tr><td class="time">13:35 – 13:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">13:45 – 14:35</td><td class="act study">Study Block 6 — Past questions</td><td class="note"></td></tr>
+        <tr><td class="time">14:35 – 15:05</td><td class="act break">Break / snack</td><td class="note"></td></tr>
+        <tr><td class="time">15:05 – 15:55</td><td class="act study">Study Block 7 — Notes &amp; summary</td><td class="note"></td></tr>
+        <tr><td class="time">15:55 – 17:00</td><td class="act">Free time / hobby</td><td class="note"></td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Exercise / outdoor walk</td><td class="note"></td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 19:00</td><td class="act break">Short break</td><td class="note"></td></tr>
+        <tr><td class="time">19:00 – 19:50</td><td class="act study">Study Block 8 — Lab/experiment notes</td><td class="note"></td></tr>
+        <tr><td class="time">19:50 – 20:00</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">20:00 – 20:50</td><td class="act study">Study Block 9 — Practice quiz</td><td class="note"></td></tr>
+        <tr><td class="time">20:50 – 21:15</td><td class="act">Review + plan tomorrow</td><td class="note"></td></tr>
+        <tr><td class="time">21:15 – 22:00</td><td class="act">Reading</td><td class="note"></td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note"></td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- THURSDAY -->
+  <section class="day" id="thu">
+    <div class="day-head"><span class="day-num">04</span><h2>Thursday <span>— Programming &amp; Project</span></h2></div>
+    <p class="day-sub">Ship something small. Theory in the morning, build in the afternoon.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">6:00 – 6:15</td><td class="act">Wake up, hydrate, freshen up</td><td class="note"></td></tr>
+        <tr><td class="time">6:15 – 6:45</td><td class="act">Exercise / yoga</td><td class="note"></td></tr>
+        <tr><td class="time">6:45 – 7:15</td><td class="act meal">Shower + breakfast</td><td class="note"></td></tr>
+        <tr><td class="time">7:15 – 7:30</td><td class="act">Plan the day</td><td class="note"></td></tr>
+        <tr><td class="time">7:30 – 8:20</td><td class="act study">Study Block 1 — Programming theory</td><td class="note">Data structures / algorithms</td></tr>
+        <tr><td class="time">8:20 – 8:30</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">8:30 – 9:20</td><td class="act study">Study Block 2 — Coding exercises</td><td class="note">2–3 problems on paper first</td></tr>
+        <tr><td class="time">9:20 – 9:45</td><td class="act break">Long break</td><td class="note"></td></tr>
+        <tr><td class="time">9:45 – 10:35</td><td class="act study">Study Block 3 — Project work</td><td class="note">Build / debug feature</td></tr>
+        <tr><td class="time">10:35 – 10:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">10:45 – 11:35</td><td class="act study">Study Block 4 — Project work</td><td class="note">Test + refactor</td></tr>
+        <tr><td class="time">11:35 – 12:15</td><td class="act meal">Lunch</td><td class="note"></td></tr>
+        <tr><td class="time">12:15 – 12:45</td><td class="act">Walk / rest</td><td class="note"></td></tr>
+        <tr><td class="time">12:45 – 13:35</td><td class="act study">Study Block 5 — Physics</td><td class="note">Light revision</td></tr>
+        <tr><td class="time">13:35 – 13:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">13:45 – 14:35</td><td class="act study">Study Block 6 — Programming revision</td><td class="note">Read code, notes, cheat-sheets</td></tr>
+        <tr><td class="time">14:35 – 15:05</td><td class="act break">Break / snack</td><td class="note"></td></tr>
+        <tr><td class="time">15:05 – 15:55</td><td class="act study">Study Block 7 — Notes &amp; summary</td><td class="note">Write what you built &amp; learned</td></tr>
+        <tr><td class="time">15:55 – 17:00</td><td class="act">Free time / hobby</td><td class="note"></td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Exercise / outdoor walk</td><td class="note"></td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 19:00</td><td class="act break">Short break</td><td class="note"></td></tr>
+        <tr><td class="time">19:00 – 19:50</td><td class="act study">Study Block 8 — Project polish</td><td class="note">README, comments</td></tr>
+        <tr><td class="time">19:50 – 20:00</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">20:00 – 20:50</td><td class="act study">Study Block 9 — Code review / learning</td><td class="note">Read others' code</td></tr>
+        <tr><td class="time">20:50 – 21:15</td><td class="act">Review + plan tomorrow</td><td class="note"></td></tr>
+        <tr><td class="time">21:15 – 22:00</td><td class="act">Reading</td><td class="note"></td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note"></td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FRIDAY -->
+  <section class="day" id="fri">
+    <div class="day-head"><span class="day-num">05</span><h2>Friday <span>— Full Revision + Practice Test</span></h2></div>
+    <p class="day-sub">Revise every subject, then sit a timed test and fix your mistakes.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">6:00 – 6:15</td><td class="act">Wake up, hydrate, freshen up</td><td class="note"></td></tr>
+        <tr><td class="time">6:15 – 6:45</td><td class="act">Exercise / yoga</td><td class="note"></td></tr>
+        <tr><td class="time">6:45 – 7:15</td><td class="act meal">Shower + breakfast</td><td class="note"></td></tr>
+        <tr><td class="time">7:15 – 7:30</td><td class="act">Plan the day</td><td class="note"></td></tr>
+        <tr><td class="time">7:30 – 8:20</td><td class="act study">Study Block 1 — Math revision</td><td class="note">Formula sheet + 10 sums</td></tr>
+        <tr><td class="time">8:20 – 8:30</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">8:30 – 9:20</td><td class="act study">Study Block 2 — Physics revision</td><td class="note">Key concepts + numerics</td></tr>
+        <tr><td class="time">9:20 – 9:45</td><td class="act break">Long break</td><td class="note"></td></tr>
+        <tr><td class="time">9:45 – 10:35</td><td class="act study">Study Block 3 — Chemistry/Bio revision</td><td class="note">Diagrams + definitions</td></tr>
+        <tr><td class="time">10:35 – 10:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">10:45 – 11:35</td><td class="act study">Study Block 4 — English revision</td><td class="note">Grammar + writing sample</td></tr>
+        <tr><td class="time">11:35 – 12:15</td><td class="act meal">Lunch</td><td class="note"></td></tr>
+        <tr><td class="time">12:15 – 12:45</td><td class="act">Walk / rest</td><td class="note"></td></tr>
+        <tr><td class="time">12:45 – 14:35</td><td class="act study">Full Practice Test (timed, 1 h 50 m)</td><td class="note">No notes, exam conditions</td></tr>
+        <tr><td class="time">14:35 – 15:05</td><td class="act break">Break / snack</td><td class="note"></td></tr>
+        <tr><td class="time">15:05 – 15:55</td><td class="act study">Test review</td><td class="note">Mark answers, note mistakes</td></tr>
+        <tr><td class="time">15:55 – 17:00</td><td class="act">Free time / hobby</td><td class="note"></td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Exercise / outdoor walk</td><td class="note"></td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 19:00</td><td class="act break">Short break</td><td class="note"></td></tr>
+        <tr><td class="time">19:00 – 20:30</td><td class="act study">Weak-topic repair (90 min)</td><td class="note">Fix top 3 mistakes from test</td></tr>
+        <tr><td class="time">20:30 – 21:00</td><td class="act">Weekly review + plan weekend</td><td class="note"></td></tr>
+        <tr><td class="time">21:00 – 22:00</td><td class="act">Light reading</td><td class="note"></td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note"></td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SATURDAY -->
+  <section class="day" id="sat">
+    <div class="day-head"><span class="day-num">06</span><h2>Saturday <span>— Mock Test + Analysis</span></h2></div>
+    <p class="day-sub">A real exam simulation, then a lighter afternoon and evening.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">6:30 – 6:45</td><td class="act">Wake up, hydrate</td><td class="note">Slightly later start</td></tr>
+        <tr><td class="time">6:45 – 7:15</td><td class="act">Light exercise / yoga</td><td class="note"></td></tr>
+        <tr><td class="time">7:15 – 7:45</td><td class="act meal">Breakfast + shower</td><td class="note"></td></tr>
+        <tr><td class="time">7:45 – 8:00</td><td class="act">Plan the day</td><td class="note"></td></tr>
+        <tr><td class="time">8:00 – 10:00</td><td class="act study">Mock Test (timed, 2 h)</td><td class="note">Full syllabus, exam conditions</td></tr>
+        <tr><td class="time">10:00 – 10:15</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">10:15 – 11:15</td><td class="act study">Mock test analysis</td><td class="note">Score + error log</td></tr>
+        <tr><td class="time">11:15 – 11:30</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">11:30 – 12:30</td><td class="act study">Weak-topic repair</td><td class="note">Top 3 weak areas</td></tr>
+        <tr><td class="time">12:30 – 13:15</td><td class="act meal">Lunch</td><td class="note"></td></tr>
+        <tr><td class="time">13:15 – 14:00</td><td class="act">Rest / nap</td><td class="note"></td></tr>
+        <tr><td class="time">14:00 – 15:30</td><td class="act study">Project work (90 min)</td><td class="note">Build something fun</td></tr>
+        <tr><td class="time">15:30 – 16:00</td><td class="act break">Snack break</td><td class="note"></td></tr>
+        <tr><td class="time">16:00 – 17:00</td><td class="act">Free time / hobby</td><td class="note"></td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Outdoor activity</td><td class="note">Walk / sport</td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 20:00</td><td class="act">Movie / social time</td><td class="note">Screen leisure allowed</td></tr>
+        <tr><td class="time">20:00 – 21:00</td><td class="act study">Light revision</td><td class="note">Flashcards only</td></tr>
+        <tr><td class="time">21:00 – 22:00</td><td class="act">Reading / relax</td><td class="note"></td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note"></td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SUNDAY -->
+  <section class="day" id="sun">
+    <div class="day-head"><span class="day-num">07</span><h2>Sunday <span>— Light Review + Weekly Planning</span></h2></div>
+    <p class="day-sub">Recover, tidy up the week's mistakes, and plan the next one.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="time">7:00 – 7:20</td><td class="act">Wake up, hydrate</td><td class="note">Rest day, sleep in</td></tr>
+        <tr><td class="time">7:20 – 8:00</td><td class="act">Light stretch / walk</td><td class="note"></td></tr>
+        <tr><td class="time">8:00 – 8:45</td><td class="act meal">Breakfast</td><td class="note"></td></tr>
+        <tr><td class="time">8:45 – 9:30</td><td class="act study">Review error log</td><td class="note">Re-read Fri + Sat mistakes</td></tr>
+        <tr><td class="time">9:30 – 10:30</td><td class="act study">Weakest topic drill (60 min)</td><td class="note">One focused topic</td></tr>
+        <tr><td class="time">10:30 – 10:45</td><td class="act break">Break</td><td class="note"></td></tr>
+        <tr><td class="time">10:45 – 11:30</td><td class="act study">Flashcard review (45 min)</td><td class="note">All subjects</td></tr>
+        <tr><td class="time">11:30 – 12:30</td><td class="act">Free time</td><td class="note"></td></tr>
+        <tr><td class="time">12:30 – 13:15</td><td class="act meal">Lunch</td><td class="note"></td></tr>
+        <tr><td class="time">13:15 – 15:00</td><td class="act">Rest / hobby / family time</td><td class="note">No study</td></tr>
+        <tr><td class="time">15:00 – 16:00</td><td class="act study">Weekly review (60 min)</td><td class="note">What worked, what didn't</td></tr>
+        <tr><td class="time">16:00 – 17:00</td><td class="act">Plan next week</td><td class="note">Set 3 goals, fill timetable</td></tr>
+        <tr><td class="time">17:00 – 18:00</td><td class="act">Outdoor activity / exercise</td><td class="note"></td></tr>
+        <tr><td class="time">18:00 – 18:45</td><td class="act meal">Dinner</td><td class="note"></td></tr>
+        <tr><td class="time">18:45 – 20:00</td><td class="act">Leisure / social</td><td class="note"></td></tr>
+        <tr><td class="time">20:00 – 21:00</td><td class="act">Light reading</td><td class="note"></td></tr>
+        <tr><td class="time">21:00 – 22:00</td><td class="act">Prepare for Monday</td><td class="note">Bag, desk, clothes</td></tr>
+        <tr><td class="time">22:00 – 22:30</td><td class="act break">Wind down</td><td class="note"></td></tr>
+        <tr class="sleep-row"><td class="time">22:30</td><td class="act">Sleep</td><td class="note">Ready for the week</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Checklist + tips -->
+  <section class="two-col" id="checklist">
+    <div class="box">
+      <h3>✅ Daily checklist</h3>
+      <ul>
+        <li>Woke up on time &amp; hydrated</li>
+        <li>Exercise done</li>
+        <li>All study blocks completed</li>
+        <li>Breaks taken away from the desk</li>
+        <li>3 key takeaways written per subject</li>
+        <li>Weak topics noted for tomorrow</li>
+        <li>Water goal reached (2–3 L)</li>
+        <li>Screens off 30 min before bed</li>
+        <li>Slept 7.5–8 hours</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>💡 Make it stick</h3>
+      <ol>
+        <li><strong>Start small</strong> — swap 50/10 for 25/5 if a block feels long.</li>
+        <li><strong>Same desk, same time</strong> — routine kills decision fatigue.</li>
+        <li><strong>Active recall &gt; re-reading</strong> — test yourself after each block.</li>
+        <li><strong>Track streaks</strong> — mark every completed block with a ✓.</li>
+        <li><strong>Protect sleep</strong> — a tired brain learns far less.</li>
+        <li><strong>Adjust weekly</strong> — move blocks, but keep wake/sleep fixed.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Study plan for <strong>Sinchana</strong> · 7-day cycle</span>
+    <span>Print it · Stick it on the wall · Tick it off</span>
+  </footer>
+</div>
+
+<script>
+  // Highlight today's tab
+  const days = ["sun","mon","tue","wed","thu","fri","sat"];
+  const today = days[new Date().getDay()];
+  const link = document.querySelector('.tabs a[href="#' + today + '"]');
+  if (link) link.classList.add("today");
+</script>
+</body>
+</html>
